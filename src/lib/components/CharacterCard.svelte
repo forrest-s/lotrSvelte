@@ -17,7 +17,7 @@
 	);
 </script>
 
-<section class="character" style:align-self={showQuotes ? 'auto' : 'center'}>
+<section class={['character', { expanded: showQuotes }]}>
 	<h1>{character.name}</h1>
 	<article id="character-info">
 		{#each details as [label, value] (label)}
@@ -56,6 +56,7 @@
 	.character {
 		display: flex;
 		flex-direction: column;
+		align-self: center;
 		margin: 0.4rem;
 		align-items: center;
 		text-align: center;
@@ -69,6 +70,10 @@
 			0px 10px 10px rgb(215 255 0 / 10%),
 			0 4px 25px 0px rgb(0 0 0 / 12%),
 			0 8px 10px -5px rgb(0 0 0 / 20%);
+	}
+
+	.expanded {
+		align-self: auto;
 	}
 
 	h1 {
@@ -125,5 +130,65 @@
 	.quote {
 		display: grid;
 		grid-template-columns: 70% 30%;
+	}
+
+	@media (max-width: 1024px) {
+		.character {
+			align-self: start;
+			margin-top: 0.4rem;
+			overflow-y: visible;
+		}
+
+		h1 {
+			position: static;
+			margin: 0;
+			overflow-wrap: anywhere;
+		}
+
+		#character-info {
+			grid-template-columns: minmax(5rem, 25%) minmax(0, 1fr);
+			padding: 0.5rem 0;
+		}
+
+		#character-info p {
+			line-height: 1.4;
+			margin: 0.3rem 0.5rem;
+			overflow-wrap: anywhere;
+		}
+
+		#wiki-link,
+		#show-quotes {
+			box-sizing: border-box;
+			min-height: 2.5rem;
+			padding: 0.5rem 1rem;
+		}
+
+		#show-quotes {
+			margin: 0.75rem 0;
+		}
+
+		.quote {
+			gap: 0.5rem;
+			padding: 0 0.75rem;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.character {
+			align-self: stretch;
+		}
+
+		.quote {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+		}
+
+		.quote p {
+			margin: 0.4rem 0;
+		}
+
+		.quote p:last-child {
+			font-style: italic;
+		}
 	}
 </style>

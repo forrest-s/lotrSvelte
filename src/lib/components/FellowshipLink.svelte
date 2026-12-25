@@ -26,4 +26,15 @@
 		height: 3.5rem;
 		padding-top: 0.5rem;
 	}
+
+	@media (max-width: 640px) {
+		.fellowship-link {
+			margin: 0.25rem;
+		}
+
+		.fellowship-link > p {
+			width: 5.5rem;
+			font-size: 0.9rem;
+		}
+	}
 </style>

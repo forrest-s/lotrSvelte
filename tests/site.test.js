@@ -46,3 +46,29 @@ test('character details are in the prerendered HTML', async ({ request }) => {
 	const html = await (await request.get('/characters/galadriel')).text();
 	expect(html).toContain('Celeborn');
 });
+
+for (const [width, height] of [
+	[320, 640],
+	[390, 844],
+	[768, 1024]
+]) {
+	test(`layout fits a ${width}px wide screen`, async ({ page }) => {
+		await page.setViewportSize({ width, height });
+
+		for (const path of ['/', '/fellowship/5cd99d4bde30eff6ebccfd23', '/characters/galadriel']) {
+			await page.goto(path);
+			const overflow = await page.evaluate(
+				() => document.documentElement.scrollWidth - window.innerWidth
+			);
+			expect(overflow, `${path} scrolls sideways`).toBeLessThanOrEqual(0);
+		}
+
+		await expect(page.getByRole('heading', { name: 'Galadriel' })).toBeInViewport();
+		await page.getByRole('button', { name: 'Show Quotes' }).click();
+		await expect(page.getByText('First test line')).toBeVisible();
+
+		const filters = await page.locator('.all-characters > header').boundingBox();
+		const list = await page.locator('.character-links').boundingBox();
+		expect(list.y).toBeGreaterThanOrEqual(filters.y + filters.height);
+	});
+}

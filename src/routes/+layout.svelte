@@ -32,4 +32,10 @@
 			padding: 12px 0;
 		}
 	}
+
+	@media (max-width: 1024px) {
+		footer {
+			grid-area: 3/1/4/2;
+		}
+	}
 </style>

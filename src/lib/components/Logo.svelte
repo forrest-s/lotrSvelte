@@ -75,4 +75,14 @@
 	a svg:nth-of-type(2) {
 		margin-top: -2.5rem;
 	}
+
+	@media (max-width: 1024px) {
+		a svg {
+			display: block;
+		}
+
+		a svg:nth-of-type(2) {
+			margin-top: -10%;
+		}
+	}
 </style>

@@ -16,7 +16,7 @@ const fellowship = {
 const collections = {
 	character: [
 		...Object.entries(fellowship).map(([_id, [name, race]]) => ({ _id, name, race })),
-		{ _id: 'galadriel', name: 'Galadriel', race: 'Elf', realm: 'Lothlórien', spouse: 'Celeborn' }
+		{ _id: 'galadriel', name: 'Galadriel', race: 'Elves', realm: 'Lothlórien', spouse: 'Celeborn' }
 	],
 	movie: [{ _id: 'film', name: 'Test Film' }],
 	quote: [

@@ -29,4 +29,18 @@
 		align-self: center;
 		overflow: scroll;
 	}
+
+	@media (max-width: 1024px) {
+		main.fellowship-characters {
+			grid-template-rows: auto;
+			align-content: start;
+			gap: 1rem;
+		}
+
+		article.fellowship-links {
+			flex-wrap: wrap;
+			justify-content: center;
+			overflow: visible;
+		}
+	}
 </style>

@@ -1,3 +1,4 @@
+import { toRaces } from '#lib/races.js';
 import { getCharacters } from '#lib/server/lotr.js';
 
 export const prerender = true;
@@ -6,6 +7,6 @@ export const prerender = true;
 export async function GET() {
 	const characters = await getCharacters();
 	return Response.json(
-		[...characters.values()].map(({ _id, name, race }) => ({ _id, name, race }))
+		[...characters.values()].map(({ _id, name, race }) => ({ _id, name, races: toRaces(race) }))
 	);
 }

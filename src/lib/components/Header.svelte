@@ -56,12 +56,6 @@
 		--background: #2a3527;
 	}
 
-	@media (max-width: 780px) {
-		ul {
-			height: 10em;
-		}
-	}
-
 	ul {
 		position: relative;
 		padding: 0;
@@ -120,5 +114,73 @@
 		color: var(--color-accent);
 		text-decoration: underline;
 		opacity: 0.5;
+	}
+
+	@media (max-width: 1024px) {
+		header {
+			grid-area: 1/1/2/2;
+			flex-flow: row wrap;
+			align-items: center;
+			background-color: var(--color-bg);
+		}
+
+		.top {
+			width: 8rem;
+			padding: 0.5rem 1rem;
+		}
+
+		.bottom {
+			padding: 0.5rem 1rem;
+		}
+
+		.bottom a img {
+			height: 2.5rem;
+		}
+
+		nav {
+			flex: 1;
+		}
+
+		ul {
+			flex-direction: row;
+			height: 3.5rem;
+		}
+
+		li {
+			flex: 1;
+		}
+
+		li[aria-current='page']::before {
+			content: none;
+		}
+
+		nav a,
+		li[aria-current='page'] a {
+			justify-content: center;
+			text-align: center;
+			font-size: 0.8rem;
+		}
+
+		li[aria-current='page'] a {
+			box-shadow: inset 0 -0.25rem var(--color-accent);
+		}
+	}
+
+	@media (max-width: 640px) {
+		/* The links get their own row below the logo. */
+		nav {
+			order: 1;
+			flex-basis: 100%;
+		}
+
+		ul {
+			height: 3rem;
+		}
+
+		nav a,
+		li[aria-current='page'] a {
+			font-size: 0.75rem;
+			letter-spacing: 0.05em;
+		}
 	}
 </style>

@@ -1,11 +1,11 @@
 <script>
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
+	import { RACES } from '#lib/races.js';
 	import CharacterLink from '#lib/components/CharacterLink.svelte';
 
 	let { children } = $props();
 
-	const races = ['Human', 'Orc', 'Dwarf', 'Maiar', 'Ent', 'Elf', 'Hobbit', 'Uruk-hai'];
 	const alphabet = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
 
 	let characters = $state.raw([]);
@@ -18,8 +18,9 @@
 
 	const visibleCharacters = $derived(
 		characters.filter(
-			({ name, race }) =>
-				name.startsWith(activeLetter) && (!activeRaces.length || activeRaces.includes(race))
+			({ name, races }) =>
+				name.startsWith(activeLetter) &&
+				(!activeRaces.length || races.some((race) => activeRaces.includes(race)))
 		)
 	);
 
@@ -59,14 +60,14 @@
 
 <main class="all-characters">
 	<header>
-		<div>
+		<div class="letters">
 			{#each alphabet as letter (letter)}
 				<button onclick={() => filterLetter(letter)} type="button">{letter}</button>
 			{/each}
 		</div>
 		<form onsubmit={filterRaces}>
 			<!-- Checkboxes for each race -->
-			{#each races as race (race)}
+			{#each RACES as race (race)}
 				<label>
 					<input bind:group={selectedRaces} type="checkbox" value={race} />
 					{race}
@@ -113,5 +114,63 @@
 
 	header p {
 		margin: 0;
+	}
+
+	@media (max-width: 1024px) {
+		main.all-characters {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-rows: auto 1fr;
+			gap: 0 0.5rem;
+		}
+
+		article.character-links {
+			overflow-y: visible;
+		}
+
+		header {
+			display: grid;
+			gap: 0.5rem;
+			padding: 0.4rem;
+		}
+
+		.letters {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(2.5rem, 1fr));
+			gap: 0.25rem;
+		}
+
+		form {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0 1rem;
+		}
+
+		label {
+			display: flex;
+			align-items: center;
+			gap: 0.25rem;
+			min-height: 2.5rem;
+		}
+
+		header button {
+			min-height: 2.5rem;
+		}
+	}
+
+	@media (max-width: 640px) {
+		/* One column, with the selected character above the filters and list. */
+		main.all-characters {
+			display: flex;
+			flex-direction: column;
+		}
+
+		header {
+			order: 1;
+		}
+
+		article.character-links {
+			order: 2;
+		}
 	}
 </style>

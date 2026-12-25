@@ -55,4 +55,18 @@
 	p {
 		text-align: center;
 	}
+
+	@media (max-width: 1024px) {
+		img {
+			height: auto;
+			align-self: center;
+		}
+	}
+
+	@media (max-width: 820px) {
+		main {
+			grid-template-columns: minmax(0, 1fr);
+			align-content: start;
+		}
+	}
 </style>
