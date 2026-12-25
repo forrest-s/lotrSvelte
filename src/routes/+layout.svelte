@@ -1,11 +1,13 @@
 <script>
-    import Header from '$lib/components/Header.svelte'
+	import Header from '#lib/components/Header.svelte';
 	import '../styles.css';
+
+	let { children } = $props();
 </script>
 
 <Header />
 
-<slot/>
+{@render children()}
 
 <footer>
 	<p>Sourced from <a href="https://the-one-api.dev/">The-One-Api</a></p>

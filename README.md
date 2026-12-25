@@ -1,11 +1,21 @@
-#Lord of the Rings Characters
+# Lord of the Rings Characters
 
-## Overview
+Browse the characters of The Lord of the Rings, with a dedicated area for the Fellowship and a filterable list of everyone else. Data comes from [The One API](https://the-one-api.dev/).
 
-This site connects with the-one-api to gather all the information about the characters of the lord of the rings trilogy.
+Built with SvelteKit and hosted on Vercel.
 
-Site has a dedicated area for the characters in the fellowship and a diffeerent area, with filters, for every other character in lord of the rings.
+## Development
 
-### Technologies
+Requires Node 22.17 or newer.
 
-This site is built with sveltekit and hosted on vercel.
+1. `npm install`
+2. Copy `.env.example` to `.env` and add a free [API key](https://the-one-api.dev/sign-up)
+3. `npm run dev`
+
+Every page is prerendered: `npm run build` downloads the data once, and visitors never call the API. Redeploy to pick up new data. `LOTR_KEY` must be set wherever the site is built.
+
+## Checks
+
+- `npm run lint`
+- `npm run test:unit`
+- `npm run test:e2e` builds the site against a small mock API, so it needs no key. Run `npx playwright install chromium` first.

@@ -4,7 +4,6 @@
 // 	const { subscribe, set, update } = writable(0);
 
 //     // get characters
-    
 
 // 	return {
 // 		subscribe,

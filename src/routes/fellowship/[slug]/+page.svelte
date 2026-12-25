@@ -1,6 +1,13 @@
 <script>
-    import { page } from '$app/stores'
-    import CharacterCard from '$lib/components/CharacterCard.svelte';
+	import CharacterCard from '#lib/components/CharacterCard.svelte';
+
+	let { data } = $props();
 </script>
 
-<CharacterCard quotes={$page.data.character.quotes} {...$page.data.character} />
+<svelte:head>
+	<title>{data.character.name}</title>
+</svelte:head>
+
+{#key data.character._id}
+	<CharacterCard character={data.character} />
+{/key}

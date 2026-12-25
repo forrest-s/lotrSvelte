@@ -1,19 +1,11 @@
 <script>
-	export let name;
-	export let birth;
-	export let death;
-	export let gender;
-	export let hair;
-	export let height;
-	export let race;
-	export let realm;
-	export let spouse;
-	export let wikiUrl;
-	export let _id;
+	import { resolve } from '$app/paths';
+
+	let { character } = $props();
 </script>
 
-<a href="/fellowship/{_id}" class="fellowship-link">
-	<p>{name}</p>
+<a href={resolve('/fellowship/[slug]', { slug: character._id })} class="fellowship-link">
+	<p>{character.name}</p>
 </a>
 
 <style>
@@ -27,7 +19,7 @@
 		color: var(--color-text-1);
 		border: 0.25rem solid rgba(255, 215, 0, 0.8);
 		padding: 0.25rem;
-	}   
+	}
 
 	.fellowship-link > p {
 		width: 6rem;

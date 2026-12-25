@@ -1,19 +1,11 @@
 <script>
-	export let name;
-	export let birth;
-	export let death;
-	export let gender;
-	export let hair;
-	export let height;
-	export let race;
-	export let realm;
-	export let spouse;
-	export let wikiUrl;
-	export let _id;
+	import { resolve } from '$app/paths';
+
+	let { character } = $props();
 </script>
 
-<a href="/characters/{_id}" class="character-link">
-	<p>{name}</p>
+<a href={resolve('/characters/[slug]', { slug: character._id })} class="character-link">
+	<p>{character.name}</p>
 </a>
 
 <style>
@@ -27,7 +19,7 @@
 		border: 0.2rem solid var(--color-card-stroke);
 		color: var(--color-dark-shade);
 	}
-	
+
 	.character-link:hover {
 		background-color: var(--color-card-highlight);
 		color: var(--color-bg);

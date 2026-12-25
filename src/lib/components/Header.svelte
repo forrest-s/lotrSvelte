@@ -1,7 +1,8 @@
 <script>
-	import { page } from '$app/stores';
+	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
 	import Logo from './Logo.svelte';
-	import github from '$lib/images/github.svg';
+	import github from '#lib/images/github.svg';
 </script>
 
 <header>
@@ -11,14 +12,14 @@
 
 	<nav>
 		<ul>
-			<li aria-current={$page.url.pathname === '/' ? 'page' : undefined}>
-				<a href="/">Home</a>
+			<li aria-current={page.url.pathname === '/' ? 'page' : undefined}>
+				<a href={resolve('/')}>Home</a>
 			</li>
-			<li aria-current={$page.url.pathname.startsWith('/fellowship') ? 'page' : undefined}>
-				<a href="/fellowship">The Fellowship</a>
+			<li aria-current={page.url.pathname.startsWith('/fellowship') ? 'page' : undefined}>
+				<a href={resolve('/fellowship')}>The Fellowship</a>
 			</li>
-			<li aria-current={$page.url.pathname.startsWith('/characters') ? 'page' : undefined}>
-				<a href="/characters">All Characters</a>
+			<li aria-current={page.url.pathname.startsWith('/characters') ? 'page' : undefined}>
+				<a href={resolve('/characters')}>All Characters</a>
 			</li>
 		</ul>
 	</nav>
@@ -37,22 +38,22 @@
 		flex-direction: column;
 		justify-content: space-between;
 	}
-    
-	.bottom a{
+
+	.bottom a {
 		display: flex;
 		align-items: center;
 		justify-content: center;
 	}
 
-    .bottom a img {
-        height: 3rem;
-    }
+	.bottom a img {
+		height: 3rem;
+	}
 
 	nav {
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		--background: #2A3527;
+		--background: #2a3527;
 	}
 
 	@media (max-width: 780px) {
@@ -78,8 +79,8 @@
 	li {
 		position: relative;
 		height: 100%;
-        width: 100%;
-        color: var(--color-text-2);
+		width: 100%;
+		color: var(--color-text-2);
 	}
 
 	li[aria-current='page'] a {
@@ -103,7 +104,7 @@
 		display: flex;
 		height: 100%;
 		align-items: center;
-        justify-content: flex-end;
+		justify-content: flex-end;
 		padding: 0 0.5rem;
 		color: var(--color-light-shade);
 		font-weight: 700;
@@ -117,7 +118,7 @@
 	a:hover {
 		font-size: 1.1rem;
 		color: var(--color-accent);
-        text-decoration: underline;
-        opacity: 0.5;
+		text-decoration: underline;
+		opacity: 0.5;
 	}
 </style>

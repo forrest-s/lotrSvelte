@@ -1,6 +1,7 @@
 <script>
-	import lotrMap from '$lib/images/MapSvg.svg'
+	import lotrMap from '#lib/images/MapSvg.svg';
 </script>
+
 <svelte:head>
 	<title>Home</title>
 	<meta name="description" content="Characters of the Lord of the Rings" />
@@ -8,15 +9,13 @@
 
 <main>
 	<section>
-		<h1>
-			Welcome
-		</h1>
-		
+		<h1>Welcome</h1>
+
 		<p>
-			Uncover the details of your favorite characters from The Lord of the Rings. We
-			have gathered all the information available about every character in the movie trilogy, using
-			The-One-Api. Simply click on one of the links to browse all the characters or to learn
-			about the nine members of the Fellowship of the Ring.
+			Uncover the details of your favorite characters from The Lord of the Rings. We have gathered
+			all the information available about every character in the movie trilogy, using The-One-Api.
+			Simply click on one of the links to browse all the characters or to learn about the nine
+			members of the Fellowship of the Ring.
 		</p>
 		<p>
 			This website is a comprehensive resource for exploring the world and characters of The Lord of
@@ -24,7 +23,7 @@
 			heroes and villains that populate this epic story.
 		</p>
 	</section>
-	<img src={lotrMap} alt='lotr map'/>
+	<img src={lotrMap} alt="lotr map" />
 </main>
 
 <style>
@@ -32,7 +31,7 @@
 		display: grid;
 		grid-template-columns: 32% auto;
 	}
-	
+
 	section {
 		display: flex;
 		flex-direction: column;
