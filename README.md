@@ -29,6 +29,8 @@ It runs only once the file is on `main`. GitHub turns off scheduled jobs in publ
 
 `npm run images` redraws the wood, leather and parchment textures, and draws the homeland maps and the map of all Middle-earth from `src/lib/images/MapSvg.svg`. Homelands are listed in `src/lib/places.js`.
 
+The colour, emblem, page border and first letter of each race are set in `src/lib/races.css`, with the drawings in `src/lib/images/races`.
+
 ## Checks
 
 - `npm run lint`

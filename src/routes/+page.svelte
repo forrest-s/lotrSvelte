@@ -4,7 +4,7 @@
 	import { page } from '$app/state';
 	import mapWindow from '#lib/images/map-window.webp';
 	import { PLACES } from '#lib/places.js';
-	import { countRaces, matches, raceClass } from '#lib/books.js';
+	import { countRaces, firstLetters, matches, raceClass } from '#lib/books.js';
 	import Book from '#lib/components/Book.svelte';
 	import Candle from '#lib/components/Candle.svelte';
 	import MapDialog from '#lib/components/MapDialog.svelte';
@@ -23,9 +23,12 @@
 	let map, shelves;
 
 	const filtering = $derived(Boolean(query.trim() || letter || races.length || place));
-	const found = $derived(
-		data.books.filter((book) => matches(book, { query, letter, races, place }))
-	);
+	const filters = $derived({ query, letter, races, place });
+	const found = $derived(data.books.filter((book) => matches(book, filters)));
+
+	// What each filter would still find, so that dead ends can be switched off.
+	const raceCounts = $derived(countRaces(data.books, filters));
+	const letters = $derived(firstLetters(data.books, filters));
 
 	// The page is prerendered, so the address can only be read in the browser.
 	onMount(() => {
@@ -78,15 +81,16 @@
 			<SearchSlip bind:value={query} onsubmit={(event) => event.preventDefault()} />
 		</div>
 		<div class="races" role="group" aria-label="Filter by race">
-			{#each countRaces(data.books) as { race, count } (race)}
+			{#each raceCounts as { race, count, total } (race)}
 				<button
 					type="button"
 					class={['tag', raceClass([race])]}
 					aria-pressed={races.includes(race)}
+					disabled={!count && !races.includes(race)}
 					onclick={() => toggleRace(race)}
 				>
 					<i></i>{race}
-					{count}
+					<span style:min-width="{String(total).length}ch">{count}</span>
 				</button>
 			{/each}
 		</div>
@@ -134,6 +138,7 @@
 						<button
 							type="button"
 							aria-pressed={letter === option}
+							disabled={!letters.has(option) && letter !== option}
 							onclick={() => (letter = letter === option ? '' : option)}
 						>
 							{option}
@@ -253,6 +258,23 @@
 		background: var(--emblem) center / contain no-repeat;
 	}
 
+	/* Keeps the buttons in place while the numbers change. */
+	.races span {
+		text-align: left;
+	}
+
+	.races .tag,
+	.letters button {
+		transition: opacity 0.15s;
+	}
+
+	.races .tag:disabled,
+	.letters button:disabled {
+		opacity: 0.35;
+		filter: none;
+		cursor: default;
+	}
+
 	[aria-pressed='true'].tag {
 		outline: 3px solid #ffe9ad;
 		outline-offset: 1px;
@@ -337,7 +359,7 @@
 		text-shadow: inherit;
 	}
 
-	.letters button:hover {
+	.letters button:hover:enabled {
 		background: rgb(0 0 0 / 30%);
 	}
 

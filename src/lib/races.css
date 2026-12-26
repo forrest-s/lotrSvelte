@@ -1,22 +1,37 @@
-/* The dye and stamped emblem of each race, shared by the books, filters and pages. */
+/*
+ * The dye and stamped emblem of each race, shared by the books, filters and pages. Inside a
+ * book, each race also has its own border and its own first letter.
+ */
 .race-human {
 	--dye: #365684;
 	--emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26' fill='none' stroke='%23e8c670' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22V10M12 10C6 11 4 7 5 3c4 0 7 3 7 7c0-4 3-7 7-7c1 4-1 8-7 7M8 22h8M12 15c-3 0-5-1-6-3M12 15c3 0 5-1 6-3'/%3E%3C/svg%3E");
+	--border: url('./images/races/human-border.svg');
+	--initial: url('./images/races/human-initial.svg');
+	--lettering: 'Almendra', var(--title);
 }
 
 .race-hobbit {
 	--dye: #996319;
 	--emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26' fill='none' stroke='%23e8c670' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21C4 17 4 9 12 3c8 6 8 14 0 18zM12 21V7M12 12l3-3M12 16l4-4M12 12l-3-3M12 16l-4-4'/%3E%3C/svg%3E");
+	--border: url('./images/races/hobbit-border.svg');
+	--initial: url('./images/races/hobbit-initial.svg');
+	--lettering: var(--title);
 }
 
 .race-elf {
 	--dye: #4d7261;
 	--emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26' fill='none' stroke='%23e8c670' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 1l2.4 7.4L22 12l-7.6 3.6L12 23l-2.4-7.4L2 12l7.6-3.6z'/%3E%3C/svg%3E");
+	--border: url('./images/races/elf-border.svg');
+	--initial: url('./images/races/elf-initial.svg');
+	--lettering: 'Cinzel Decorative', var(--title);
 }
 
 .race-dwarf {
 	--dye: #943a23;
 	--emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26' fill='none' stroke='%23e8c670' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5h14v5H5zM12 10v12M9 22h6'/%3E%3C/svg%3E");
+	--border: url('./images/races/dwarf-border.svg');
+	--initial: url('./images/races/dwarf-initial.svg');
+	--lettering: 'Caesar Dressing', var(--title);
 }
 
 .race-maiar {
@@ -24,24 +39,43 @@
 	--emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26' fill='none' stroke='%233b230c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22c-6-3-6-9-1-13c0 3 2 3 2 0c0-3-1-5-2-7c6 3 9 8 8 13c-1 4-4 6-7 7z'/%3E%3C/svg%3E");
 	--gilt: #33200c;
 	--gilt-shadow: 0 1px 0 rgb(255 240 200 / 40%);
+	--border: url('./images/races/maiar-border.svg');
+	--initial: url('./images/races/maiar-initial.svg');
+	--lettering: 'Eagle Lake', var(--title);
+	--initial-ink: #5a2a0c;
+	--initial-shadow: 0 1px 0 #fff3cf;
 }
 
 .race-orc {
 	--dye: #322c29;
 	--emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26' fill='none' stroke='%23e8c670' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12c5-7 15-7 20 0c-5 7-15 7-20 0zM12 7v10'/%3E%3C/svg%3E");
+	--border: url('./images/races/orc-border.svg');
+	--initial: url('./images/races/orc-initial.svg');
+	--lettering: 'New Rocker', var(--title);
+	--initial-ink: #cbb591;
 }
 
 .race-ent {
 	--dye: #62732f;
 	--emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26' fill='none' stroke='%23e8c670' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22V9M12 14l-5-5M12 12l5-5M12 9a4 4 0 1 1 .1 0M7 9a3 3 0 1 1 .1 0M17 7a3 3 0 1 1 .1 0'/%3E%3C/svg%3E");
+	--border: url('./images/races/ent-border.svg');
+	--initial: url('./images/races/ent-initial.svg');
+	--lettering: 'Macondo Swash Caps', var(--title);
 }
 
 .race-uruk-hai {
 	--dye: #641f2c;
 	--emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26' fill='none' stroke='%23e8c670' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 21V9c0-9 12-9 12 0v12M9 12h2M13 12h2M12 15v5'/%3E%3C/svg%3E");
+	--border: url('./images/races/uruk-hai-border.svg');
+	--initial: url('./images/races/uruk-hai-initial.svg');
+	--lettering: 'Pirata One', var(--title);
+	--initial-ink: #efe6d2;
 }
 
 .race-other {
 	--dye: #64506b;
 	--emblem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 26 26' fill='none' stroke='%23e8c670' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4a8 8 0 1 0 .1 0M12 9a3 3 0 1 0 .1 0'/%3E%3C/svg%3E");
+	--border: url('./images/races/other-border.svg');
+	--initial: url('./images/races/other-initial.svg');
+	--lettering: 'Metamorphous', var(--title);
 }

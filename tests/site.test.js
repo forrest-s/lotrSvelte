@@ -29,7 +29,7 @@ test('books can be found by name, letter and race', async ({ page }) => {
 	await page.getByRole('button', { name: 'G', exact: true }).click();
 	await expect(books).toHaveText(['Galadriel', 'Gandalf', 'Gimli']);
 
-	await page.getByRole('button', { name: 'Elf 2' }).click();
+	await page.getByRole('button', { name: 'Elf 1' }).click();
 	await expect(books).toHaveText(['Galadriel']);
 	await expect(page.getByRole('heading', { name: '1 book found' })).toBeVisible();
 
@@ -39,6 +39,44 @@ test('books can be found by name, letter and race', async ({ page }) => {
 
 	// The filters are still there after coming back.
 	await page.goBack();
+	await expect(page.getByRole('heading', { name: '1 book found' })).toBeVisible();
+});
+
+test('filters with nothing left to find are switched off', async ({ page }) => {
+	await page.goto('/', { waitUntil: 'networkidle' });
+	const race = (name) => page.getByRole('button', { name });
+	const letters = page.getByRole('group', { name: 'Filter by first letter' });
+	const lit = async () =>
+		(await letters.locator('button:enabled').allTextContents()).join('').replace(/\s/g, '');
+
+	await expect(race(/^Hobbit 4$/)).toBeEnabled();
+	await expect(race(/^Ent 0$/)).toBeDisabled();
+	const places = () =>
+		page.locator('.races button').evaluateAll((all) =>
+			all.map((button) => {
+				const { x, y, width } = button.getBoundingClientRect();
+				return [x, y, width].map(Math.round);
+			})
+		);
+	const before = await places();
+
+	await page.getByRole('searchbox').fill('fro');
+	await expect(race(/^Hobbit 1$/)).toBeEnabled();
+	await expect(race(/^Human 0$/)).toBeDisabled();
+	expect(await lit()).toBe('F');
+	expect(await places()).toEqual(before);
+
+	// Choosing a race narrows the letters, but not the other races.
+	await page.getByRole('searchbox').fill('');
+	await race(/^Dwarf 1$/).click();
+	expect(await lit()).toBe('G');
+	await expect(race(/^Elf 2$/)).toBeEnabled();
+
+	// A choice that no longer finds anything can still be undone.
+	await page.getByRole('searchbox').fill('fro');
+	await expect(race(/^Dwarf 0$/)).toBeEnabled();
+	await race(/^Dwarf 0$/).click();
+	await expect(race(/^Dwarf 0$/)).toBeDisabled();
 	await expect(page.getByRole('heading', { name: '1 book found' })).toBeVisible();
 });
 
@@ -87,6 +125,73 @@ test('homelands can be picked from the list on a phone', async ({ page }) => {
 	await page.locator('.shelves .book').click();
 	await page.getByRole('link', { name: 'Lothlórien' }).click();
 	await expect(page.getByRole('heading', { name: '1 book found' })).toBeVisible();
+});
+
+test('on a touch screen, a marker is named before it is picked', async ({ browser }) => {
+	const context = await browser.newContext({
+		viewport: { width: 390, height: 844 },
+		hasTouch: true,
+		isMobile: true,
+		reducedMotion: 'reduce'
+	});
+	const page = await context.newPage();
+	await page.goto('/', { waitUntil: 'networkidle' });
+	await page.getByRole('button', { name: 'Open the map' }).tap();
+	const map = page.getByRole('dialog');
+	await map.getByRole('button', { name: 'Look closer' }).tap();
+
+	const marker = map.locator('.place', { hasText: 'Lothlórien' });
+	const label = marker.locator('span');
+	await expect(label).toBeHidden();
+	await marker.locator('svg').tap();
+	await expect(label).toBeVisible();
+	await expect(label).toHaveText('Lothlórien, 1 book');
+	await expect(map).toBeVisible();
+
+	await marker.locator('svg').tap();
+	await expect(map).toBeHidden();
+	await expect(page.getByRole('link', { name: 'Galadriel' })).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Gimli' })).toHaveCount(0);
+	await context.close();
+});
+
+test('the parchment moves along with the magnified map', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/', { waitUntil: 'networkidle' });
+	await page.getByRole('button', { name: 'Open the map' }).click();
+	const map = page.getByRole('dialog');
+	const parchment = () =>
+		map.locator('.sheet').evaluate((sheet) => {
+			const { opacity, backgroundImage } = getComputedStyle(sheet, '::before');
+			return { opacity, textured: backgroundImage.includes('url(') };
+		});
+	expect(await parchment()).toEqual({ opacity: '0', textured: true });
+	await map.getByRole('button', { name: 'Look closer' }).click();
+	expect(await parchment()).toEqual({ opacity: '1', textured: true });
+});
+
+test('each race has its own border, frame and lettering', async ({ page }) => {
+	const designs = [];
+	for (const name of ['Boromir', 'Frodo Baggins', 'Gandalf', 'Gimli', 'Legolas', 'Zimrahin']) {
+		await page.goto('/');
+		await page.getByRole('link', { name, exact: true }).first().click();
+		await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+		designs.push(
+			await page.locator('.facts').evaluate((facts) => {
+				const initial = getComputedStyle(facts.querySelector('.initial'));
+				return [
+					getComputedStyle(facts, '::before').backgroundImage,
+					initial.backgroundImage,
+					initial.fontFamily
+				];
+			})
+		);
+	}
+	for (const part of [0, 1, 2]) {
+		const values = designs.map((design) => design[part]);
+		expect(values).not.toContain('none');
+		expect(new Set(values).size).toBe(designs.length);
+	}
 });
 
 test('an open book shows facts, homeland and quotes', async ({ page }) => {

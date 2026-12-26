@@ -21,11 +21,23 @@ export function matches(book, { query = '', letter = '', races = [], place = '' 
 	);
 }
 
-export function countRaces(books) {
+/**
+ * How many books each race has among those that match the other filters. Races add up, so
+ * the ones already chosen make no difference.
+ */
+export function countRaces(books, filters = {}) {
+	const found = books.filter((book) => matches(book, { ...filters, races: [] }));
 	return RACES.map((race) => ({
 		race,
-		count: books.filter((book) => book.races.includes(race)).length
+		count: found.filter((book) => book.races.includes(race)).length,
+		total: books.filter((book) => book.races.includes(race)).length
 	}));
+}
+
+/** The first letters of the books that match the filters, whichever letter is chosen. */
+export function firstLetters(books, filters = {}) {
+	const found = books.filter((book) => matches(book, { ...filters, letter: '' }));
+	return new Set(found.map((book) => fold(book.name)[0]?.toUpperCase()));
 }
 
 function hash(text) {

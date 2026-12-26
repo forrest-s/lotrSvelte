@@ -28,6 +28,19 @@
 		land.scrollBy(x, y);
 	}
 
+	/** Moves the map just enough to bring all of an element into view. */
+	export function reveal(element) {
+		const margin = 8;
+		const view = land.getBoundingClientRect();
+		const { left, right, top, bottom } = element.getBoundingClientRect();
+		const overflow = (start, end) => Math.min(start - margin, 0) + Math.max(end + margin, 0);
+		land.scrollBy({
+			left: overflow(left - view.left, right - view.right),
+			top: overflow(top - view.top, bottom - view.bottom),
+			behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+		});
+	}
+
 	/** Magnifies the map around a point, given as fractions of its size, or shows it all. */
 	export async function magnify({ x, y } = home) {
 		const before = sheet.getBoundingClientRect();
@@ -140,10 +153,31 @@
 		cursor: grabbing;
 	}
 
+	/* Magnified, the map brings its own parchment, so the stains move along with the land. */
+	.sheet::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: #e6d3a3 url('../textures/parchment.webp');
+		opacity: 0;
+		transition: opacity 0.7s;
+	}
+
+	.closer .sheet::before {
+		opacity: 1;
+	}
+
 	.sheet img {
+		position: relative;
 		display: block;
 		width: 100%;
 		height: 100%;
 		opacity: 0.88;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.sheet::before {
+			transition: none;
+		}
 	}
 </style>

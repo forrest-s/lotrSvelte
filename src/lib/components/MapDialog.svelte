@@ -1,4 +1,5 @@
 <script>
+	import { tick } from 'svelte';
 	import { PLACES } from '../places.js';
 	import Atlas from './Atlas.svelte';
 
@@ -18,6 +19,20 @@
 	let closer = $state(false);
 	// The homeland being pointed at, on the map or in the list.
 	let pointed = $state();
+	let touching = false;
+
+	/** Only a mouse can point without pressing. */
+	function point({ pointerType }, id) {
+		if (pointerType === 'mouse') pointed = id;
+	}
+
+	/** On a touch screen, the first tap says what a marker is and the second one picks it. */
+	async function press({ currentTarget }, id) {
+		if (!touching || pointed === id) return choose(id);
+		pointed = id;
+		await tick();
+		atlas.reveal(currentTarget.querySelector('span'));
+	}
 
 	export function open() {
 		closer = false;
@@ -52,9 +67,10 @@
 					tabindex="-1"
 					style:left="{x * 100}%"
 					style:top="{y * 100}%"
-					onclick={() => choose(id)}
-					onpointerenter={() => (pointed = id)}
-					onpointerleave={() => (pointed = undefined)}
+					onclick={(event) => press(event, id)}
+					onpointerdown={({ pointerType }) => (touching = pointerType !== 'mouse')}
+					onpointerenter={(event) => point(event, id)}
+					onpointerleave={(event) => point(event, undefined)}
 				>
 					<svg viewBox="0 0 24 24">
 						<path d="M12 1l2.4 7.4L22 12l-7.6 3.6L12 23l-2.4-7.4L2 12l7.6-3.6z" />
@@ -73,8 +89,8 @@
 					class={{ pointed: pointed === id }}
 					aria-label="{name}, {label}"
 					onclick={() => choose(id)}
-					onpointerenter={() => (pointed = id)}
-					onpointerleave={() => (pointed = undefined)}
+					onpointerenter={(event) => point(event, id)}
+					onpointerleave={(event) => point(event, undefined)}
 					onfocus={() => (pointed = id)}
 					onblur={() => (pointed = undefined)}
 				>
@@ -188,6 +204,13 @@
 		pointer-events: none;
 	}
 
+	/* Without a mouse, the name can be tapped as well as the marker. */
+	@media (hover: none) {
+		.place span {
+			pointer-events: auto;
+		}
+	}
+
 	.place .under {
 		top: 100%;
 		bottom: auto;
@@ -248,11 +271,6 @@
 			gap: 0;
 		}
 
-		/* Too close together to tap, so a tap on the whole map magnifies it instead. */
-		.place:not(.closer) {
-			pointer-events: none;
-		}
-
 		ul {
 			align-self: stretch;
 			display: grid;
@@ -264,6 +282,13 @@
 
 		li button {
 			min-height: 2.75rem;
+		}
+	}
+
+	/* Too close together to tap, so a tap on the whole map magnifies it instead. */
+	@media (max-width: 860px), (hover: none) {
+		.place:not(.closer) {
+			pointer-events: none;
 		}
 	}
 </style>
