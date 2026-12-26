@@ -721,7 +721,7 @@
 		position: absolute;
 		inset: 1.25rem auto 1.25rem 0.5rem;
 		width: 90px;
-		background: url('../images/vine.svg') repeat-y;
+		background: var(--border) repeat-y;
 	}
 
 	h1 {
@@ -737,21 +737,17 @@
 		display: grid;
 		flex: none;
 		place-items: center;
-		width: 2.1em;
-		height: 2.1em;
-		border: 4px solid #b88a35;
-		outline: 1px solid #dcb559;
-		outline-offset: -0.75rem;
-		background: radial-gradient(#365684, #1d3049);
-		box-shadow: inset 0 0 0 0.4rem #7d2216;
-		color: #f0cf78;
-		font: 400 1em/1 var(--title);
-		text-shadow: 0 2px 1px #14202f;
+		width: 2.4em;
+		height: 2.4em;
+		background: var(--initial) center / contain no-repeat;
+		color: var(--initial-ink, #f0cf78);
+		font: 400 1em/1 var(--lettering);
+		text-shadow: var(--initial-shadow, 0 2px 1px rgb(20 10 5 / 85%));
 	}
 
 	.initial b {
-		font-size: 1.55em;
-		font-weight: 400;
+		font-size: 1.4em;
+		font-weight: inherit;
 	}
 
 	dl {
