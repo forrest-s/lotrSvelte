@@ -1,4 +1,4 @@
-export const RACES = ['Human', 'Orc', 'Dwarf', 'Maiar', 'Ent', 'Elf', 'Hobbit', 'Uruk-hai'];
+export const RACES = ['Human', 'Hobbit', 'Elf', 'Dwarf', 'Orc', 'Maiar', 'Uruk-hai', 'Ent'];
 
 // The API mixes singular and plural names for the same race.
 const ALIASES = {

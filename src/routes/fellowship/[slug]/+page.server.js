@@ -1,12 +1,12 @@
-import { error } from '@sveltejs/kit';
-import { FELLOWSHIP_IDS, getCharacters } from '#lib/server/lotr.js';
+import { redirect } from '@sveltejs/kit';
+import { resolve } from '$app/paths';
+import { FELLOWSHIP_IDS } from '#lib/server/lotr.js';
 
 export function entries() {
 	return FELLOWSHIP_IDS.map((slug) => ({ slug }));
 }
 
-export async function load({ params }) {
-	const character = (await getCharacters()).get(params.slug);
-	if (!character || !FELLOWSHIP_IDS.includes(params.slug)) error(404, 'Character not found');
-	return { character };
+// Members of the Fellowship no longer have a second page of their own.
+export function load({ params }) {
+	redirect(308, resolve('/characters/[slug]', { slug: params.slug }));
 }

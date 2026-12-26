@@ -16,12 +16,45 @@ const fellowship = {
 const collections = {
 	character: [
 		...Object.entries(fellowship).map(([_id, [name, race]]) => ({ _id, name, race })),
-		{ _id: 'galadriel', name: 'Galadriel', race: 'Elves', realm: 'Lothlórien', spouse: 'Celeborn' }
+		{
+			_id: 'galadriel',
+			name: 'Galadriel',
+			race: 'Elves',
+			realm: 'Lothlórien',
+			spouse: 'Celeborn',
+			birth: 'Before ,FA 1'
+		},
+		{ _id: 'eowyn', name: 'Éowyn', race: 'Men' },
+		{ _id: 'zimrahin', name: 'Zimrahin' },
+		{ _id: 'user', name: 'User:Someone/Page' }
 	],
-	movie: [{ _id: 'film', name: 'Test Film' }],
+	movie: [
+		{ _id: 'film', name: 'Test Film' },
+		{ _id: 'second', name: 'Second Film' },
+		{ _id: 'third', name: 'Third Film' }
+	],
 	quote: [
 		{ _id: 'q1', dialog: 'First test line', movie: 'film', character: 'galadriel' },
-		{ _id: 'q2', dialog: 'Second test line', movie: 'film', character: 'galadriel' }
+		{ _id: 'q2', dialog: 'Second test line', movie: 'film', character: 'galadriel' },
+		// Enough lines of different lengths to fill several pages.
+		...Array.from({ length: 60 }, (_, i) => ({
+			_id: `more-${i}`,
+			dialog: `Test line ${i + 3} ${'and so on '.repeat((i * 7) % 23)}`.trim(),
+			movie: 'film',
+			character: 'galadriel'
+		})),
+		{
+			_id: 'q3',
+			dialog: 'A line from the second film',
+			movie: 'second',
+			character: 'galadriel'
+		},
+		...Array.from({ length: 30 }, (_, i) => ({
+			_id: `last-${i}`,
+			dialog: `Closing line ${i + 1}`,
+			movie: 'third',
+			character: 'galadriel'
+		}))
 	]
 };
 

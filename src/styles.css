@@ -1,147 +1,107 @@
-/* @import '@fontsource/fira-mono'; */
+@import '@fontsource/im-fell-english/latin-400.css';
+@import '@fontsource/im-fell-english/latin-400-italic.css';
+@import '@fontsource/uncial-antiqua/latin-400.css';
+@import './lib/races.css';
 
 :root {
-	--font-body:
-		Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
-		'Open Sans', 'Helvetica Neue', sans-serif;
-	--font-mono: 'Fira Mono', monospace;
-	--color-light-shade: #f9f6f9;
-	--color-light-accent: #828e82;
-	--color-main: #9e8068;
-	--color-main-2: #a1ac8b;
-	--color-dark-accent: #8d857a;
-	--color-dark-shade-2: #413a46;
-	--color-dark-shade: #333039;
-	--color-accent: rgba(255 215 0 / 85%);
-	--color-bg-0: rgb(135, 138, 126);
-	--color-bg-1: hsl(33, 18%, 65%);
-	--color-bg-2: hsl(33, 18%, 65%);
-	--color-theme-3: #ff3e00;
-	--color-theme-2: #4075a6;
-	--color-theme-1: #b6a795;
-	--color-text-1: #090d08;
-	--color-text-2: #46523e;
-	--color-text-3: #a38670;
-	--column-width: 42rem;
-	--column-margin-top: 4rem;
-	font-family: var(--font-body);
-	color: var(--color-card-paragraph);
-	--color-bg: #fffffe;
-	--color-card-bg: #eaddcf;
-	--color-card-headline: #020826;
-	--color-card-paragraph: #716040;
-	--color-card-stroke: #020826;
-	--color-card-stroke-2: #c3f0ca;
-	--color-card-highlight: #8c7851;
+	--ink: #2f1b0b;
+	--rubric: #8a2415;
+	--gilt: #f0cf80;
+	--gilt-shadow: 0 1px 1px rgb(0 0 0 / 85%);
+	--brass: #b38b3c;
+	--dark: #1b0f07;
+	--body: 'IM Fell English', 'Iowan Old Style', Palatino, Georgia, serif;
+	--title: 'Uncial Antiqua', 'IM Fell English', Georgia, serif;
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
 }
 
 body {
-	height: 100vh;
 	margin: 0;
-	display: grid;
-	grid-template-columns: 20% auto;
-	grid-template-rows: 95% 5%;
-	background-color: var(--color-bg);
-}
-
-/* Tablets and phones: header on top, and the page scrolls instead of its panels. */
-@media (max-width: 1024px) {
-	body {
-		height: auto;
-		min-height: 100vh;
-		min-height: 100dvh;
-		grid-template-columns: minmax(0, 1fr);
-		grid-template-rows: auto 1fr auto;
-	}
-}
-
-main {
-	grid-area: 1/2/2/3;
-	height: 95%;
-	overflow-y: scroll;
-	padding: 0.5rem;
-}
-
-@media (max-width: 1024px) {
-	main {
-		grid-area: 2/1/3/2;
-		height: auto;
-		overflow-y: visible;
-	}
+	min-height: 100vh;
+	background: #3f2814 url('./lib/textures/oak-upright.webp');
+	color: var(--gilt);
+	font: 400 1.25rem/1.4 var(--body);
 }
 
 h1,
 h2,
-p {
+p,
+ul,
+dl,
+dd,
+blockquote {
+	margin: 0;
+	padding: 0;
 	font-weight: 400;
 }
 
-p {
-	line-height: 1.5;
+ul {
+	list-style: none;
 }
 
 a {
-	color: var(--color-theme-1);
+	color: inherit;
+}
+
+button,
+input {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	cursor: pointer;
+}
+
+:focus-visible {
+	outline: 3px solid #ffe9ad;
+	outline-offset: 3px;
+}
+
+.parchment {
+	background: #e6d3a3 url('./lib/textures/parchment.webp');
+	color: var(--ink);
+	color-scheme: light;
+}
+
+.parchment :focus-visible {
+	outline-color: var(--rubric);
+}
+
+/* A small stamped piece of leather, used for buttons and links that act like them. */
+.tag {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 2.75rem;
+	padding: 0.25rem 0.9rem;
+	border: 1px solid var(--brass);
+	border-radius: 3px;
+	background:
+		linear-gradient(rgb(255 230 170 / 14%), rgb(0 0 0 / 30%)), url('./lib/textures/leather.webp'),
+		var(--dye, #5a3018);
+	box-shadow: 0 3px 6px rgb(0 0 0 / 55%);
+	color: var(--gilt);
+	text-shadow: var(--gilt-shadow);
 	text-decoration: none;
 }
 
-a:hover {
-	text-decoration: underline;
-}
-
-h1 {
-	font-size: 2rem;
-	text-align: center;
-}
-
-h2 {
-	font-size: 1rem;
-}
-
-pre {
-	font-size: 16px;
-	font-family: var(--font-mono);
-	background-color: rgba(255, 255, 255, 0.45);
-	border-radius: 3px;
-	box-shadow: 2px 2px 6px rgb(255 255 255 / 25%);
-	padding: 0.5em;
-	overflow-x: auto;
-	color: var(--color-text);
-}
-
-.text-column {
-	display: flex;
-	max-width: 48rem;
-	flex: 0.6;
-	flex-direction: column;
-	justify-content: center;
-	margin: 0 auto;
-}
-
-input,
-button {
-	font-size: inherit;
-	font-family: inherit;
-}
-
-button:focus:not(:focus-visible) {
-	outline: none;
-}
-
-@media (min-width: 720px) {
-	h1 {
-		font-size: 2.4rem;
-	}
+.tag:hover {
+	filter: brightness(1.2);
 }
 
 .visually-hidden {
-	border: 0;
-	clip: rect(0 0 0 0);
-	height: auto;
-	margin: 0;
-	overflow: hidden;
-	padding: 0;
 	position: absolute;
 	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
 	white-space: nowrap;
 }
